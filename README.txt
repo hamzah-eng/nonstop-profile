@@ -1,8 +1,19 @@
 NONSTOP Company Profile 2027 — online page
 ==========================================
 
-This folder is the complete website for profile.nonstop-24.com. It needs no server code,
-no database and no internet services: any static web host can publish it as it is.
+Live address:  https://nonstop-profile.netlify.app
+
+This folder is the complete website. It needs no server code and no database.
+
+Where it lives
+  - The page, pictures, fonts, PDF and contact card are served by Netlify (free plan,
+    business use allowed) from the GitHub repository hamzah-eng/nonstop-profile.
+    Every change pushed to the "main" branch goes live by itself within a minute.
+  - The two films are served by GitHub Pages at
+    https://hamzah-eng.github.io/nonstop-profile/media/ ; netlify.toml sends every
+    /media/ request there. This keeps Netlify's free monthly allowance for the page itself,
+    so it lasts for thousands of visits.
+  - https://hamzah-eng.github.io/nonstop-profile/ is a complete second copy of the site.
 
 What is inside
   index.html                         the page (works on phones, tablets, laptops and TVs)
@@ -11,34 +22,20 @@ What is inside
   NONSTOP-Company-Profile-2027.pdf   the PDF profile (Download PDF button)
   NONSTOP.vcf                        the contact card (Save contact button)
   img/, fonts/, manifest.webmanifest pictures, brand fonts, home-screen icon
-
-Put it live (about 10 minutes)
-
-  Option A — Netlify (easiest, free)
-    1. Open https://app.netlify.com/drop and drag this whole folder onto the page.
-    2. It goes live at once on a temporary address. Open it to check.
-    3. Site settings > Domain management > Add a domain: profile.nonstop-24.com
-    4. At your domain provider (where nonstop-24.com is managed), add the CNAME record
-       Netlify shows you. HTTPS is switched on automatically.
-
-  Option B — Vercel (where the current website runs)
-    1. Inside this folder run:  npx vercel --prod
-       (or add the folder to the website's Git repository as its own Vercel project)
-    2. Project > Settings > Domains > Add: profile.nonstop-24.com
-    3. Add the DNS record Vercel shows at your domain provider.
+  netlify.toml                       Netlify settings (no build step; films sent to GitHub Pages)
 
 Check it
-  - Open profile.nonstop-24.com on a phone and on a laptop.
+  - Open nonstop-profile.netlify.app on a phone and on a laptop.
   - Paste the link into a WhatsApp chat: a preview card with the cover picture should appear.
-    (WhatsApp keeps old previews for a while; if you pasted the link before it was live,
-    add ?v=1 to the end once.)
+    (WhatsApp keeps old previews for a while; add ?v=1 to the end once if an old one shows.)
   - Scan the QR code on the PDF cover with a phone camera.
 
 Links you can share
-  profile.nonstop-24.com             the page
-  profile.nonstop-24.com/#design     opens the film at Design (also #build #avl #events #services
-                                 #why #process #case #exhibitions #crew #digital #contact)
-  profile.nonstop-24.com/#present    opens straight into Present mode (one slide per tap)
+  nonstop-profile.netlify.app              the page
+  nonstop-profile.netlify.app/#design      opens the film at Design (also #build #avl #events
+                                           #services #why #process #case #exhibitions #crew
+                                           #digital #contact)
+  nonstop-profile.netlify.app/#present     opens straight into Present mode (one slide per tap)
 
-If the page will live at a different address, the PDF's QR codes and buttons and the
+If the page later moves to its own domain, the PDF's QR codes and buttons and the
 WhatsApp preview card must point to it: ask for them to be regenerated for the new address.

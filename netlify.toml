@@ -1,0 +1,20 @@
+# NONSTOP Company Profile 2027 — Netlify settings
+[build]
+  publish = "."
+  command = ""
+
+# The films are served by GitHub Pages, so Netlify's free allowance goes to the page itself.
+[[redirects]]
+  from = "/media/*"
+  to = "https://hamzah-eng.github.io/nonstop-profile/media/:splat"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
