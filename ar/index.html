@@ -465,6 +465,28 @@ html { overflow-x: hidden; overflow-x: clip; }
 .hub { background: radial-gradient(circle at 34% 26%, #4d4886 0%, #1c1842 50%, #0b081e 100%); border: 1px solid rgba(255,255,255,.3);
   box-shadow: 0 4px 9px rgba(0,0,0,.7), 0 0 0 2px rgba(4,3,12,.75), inset 0 1px 0 rgba(255,255,255,.4); }
 
+/* ---------- clients: the wall of work ---------- */
+.wrap.wide { max-width: 1500px; }
+.mos { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 76px; grid-auto-flow: dense; gap: 8px; margin-top: 26px; }
+.tl { position: relative; border-radius: 14px; overflow: hidden; }
+.tl.lg { background: #fff; display: grid; place-items: center; }
+.tl.lg img { max-width: 76%; max-height: 60%; width: auto; height: auto; object-fit: contain; transition: transform .45s cubic-bezier(.3,1.6,.4,1); }
+.tl.lg:hover img { transform: scale(1.14); }
+.tl.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.3s cubic-bezier(.2,.7,.2,1); }
+.tl.ph:hover img { transform: scale(1.08); }
+.tl.ph:after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); pointer-events: none; }
+.tl.b { grid-column: span 2; grid-row: span 2; } .tl.b3 { grid-column: span 4; grid-row: span 3; } .tl.w { grid-column: span 2; } .tl.t { grid-row: span 2; }
+.tl.st { grid-column: span 2; background: var(--tq); color: #110D27; padding: 8px 14px; display: flex; flex-direction: column; justify-content: center; }
+.tl.st b { font-family: 'Omnium', sans-serif; font-weight: 600; font-size: 28px; line-height: 1; direction: ltr; text-align: start; }
+[dir=rtl] .tl.st b { text-align: right; }
+.tl.st span { font-size: 10.5px; line-height: 1.3; margin-top: 4px; font-weight: 500; }
+@media (min-width: 760px) {
+  .mos { grid-template-columns: repeat(8, 1fr); grid-auto-rows: 112px; gap: 12px; margin-top: 40px; }
+  .tl { border-radius: 18px; } .tl.b3 { grid-column: span 3; grid-row: span 2; }
+  .tl.st { padding: 14px 22px; } .tl.st b { font-size: 52px; } .tl.st span { font-size: 14px; }
+}
+@media (min-width: 1200px) { .mos { grid-template-columns: repeat(10, 1fr); grid-auto-rows: 120px; } }
+
 </style>
 </head>
 <body>
@@ -702,16 +724,60 @@ html { overflow-x: hidden; overflow-x: clip; }
   </div>
 </section>
 
-<section class="sc" id="clients" data-s="clients" data-c="#54E6D4" data-veil="0.5" data-wall="@clients" aria-labelledby="h-clients">
-  <div class="wrap"><div class="panel rv">
-    <p class="eb">عملاؤنا</p>
-    <h2 class="om" id="h-clients"><span>أكثر من 1000 شركة</span><br><span>في الشرق الأوسط تثق بنا</span></h2>
-    <div class="mq" id="mq" dir="ltr">
-      <div class="row r1"><div class="trk"><div class="tile"><img src="../img/clients/01-azdan.png" alt="Azdan" data-keep width="222" height="90" loading="lazy"></div><div class="tile"><img src="../img/clients/02-waseel.png" alt="Waseel" data-keep width="239" height="78" loading="lazy"></div><div class="tile"><img src="../img/clients/03-najran-university.png" alt="Najran University" data-keep width="82" height="63" loading="lazy"></div><div class="tile"><img src="../img/clients/04-unimac.png" alt="Unimac" data-keep width="184" height="80" loading="lazy"></div><div class="tile"><img src="../img/clients/05-riyadh-region-municipality.png" alt="Riyadh Region Municipality" data-keep width="273" height="75" loading="lazy"></div><div class="tile"><img src="../img/clients/06-naizak.png" alt="Naizak" data-keep width="154" height="58" loading="lazy"></div><div class="tile"><img src="../img/clients/07-cityscape-global.png" alt="Cityscape Global" data-keep width="210" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/08-daman-projects.png" alt="Daman Projects" data-keep width="280" height="41" loading="lazy"></div><div class="tile"><img src="../img/clients/09-aman-holding.png" alt="Aman Holding" data-keep width="151" height="84" loading="lazy"></div><div class="tile"><img src="../img/clients/10-site.png" alt="SITE" data-keep width="98" height="55" loading="lazy"></div><div class="tile"><img src="../img/clients/11-misk-foundation.png" alt="Misk Foundation" data-keep width="151" height="76" loading="lazy"></div><div class="tile"><img src="../img/clients/12-ilmi.png" alt="Ilmi" data-keep width="116" height="84" loading="lazy"></div><div class="tile"><img src="../img/clients/13-kapsarc.png" alt="KAPSARC" data-keep width="375" height="82" loading="lazy"></div><div class="tile"><img src="../img/clients/14-mawhiba.png" alt="Mawhiba" data-keep width="144" height="62" loading="lazy"></div><div class="tile"><img src="../img/clients/15-makeen.png" alt="Makeen" data-keep width="244" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/16-medgulf.png" alt="Medgulf" data-keep width="409" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/17-jabal-omar.png" alt="Jabal Omar" data-keep width="101" height="81" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/01-azdan.png" alt="" data-keep width="222" height="90" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/02-waseel.png" alt="" data-keep width="239" height="78" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/03-najran-university.png" alt="" data-keep width="82" height="63" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/04-unimac.png" alt="" data-keep width="184" height="80" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/05-riyadh-region-municipality.png" alt="" data-keep width="273" height="75" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/06-naizak.png" alt="" data-keep width="154" height="58" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/07-cityscape-global.png" alt="" data-keep width="210" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/08-daman-projects.png" alt="" data-keep width="280" height="41" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/09-aman-holding.png" alt="" data-keep width="151" height="84" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/10-site.png" alt="" data-keep width="98" height="55" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/11-misk-foundation.png" alt="" data-keep width="151" height="76" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/12-ilmi.png" alt="" data-keep width="116" height="84" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/13-kapsarc.png" alt="" data-keep width="375" height="82" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/14-mawhiba.png" alt="" data-keep width="144" height="62" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/15-makeen.png" alt="" data-keep width="244" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/16-medgulf.png" alt="" data-keep width="409" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/17-jabal-omar.png" alt="" data-keep width="101" height="81" loading="lazy"></div></div></div>
-      <div class="row r2"><div class="trk"><div class="tile"><img src="../img/clients/18-tawuniya.png" alt="Tawuniya" data-keep width="333" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/19-stc-pay.png" alt="stc pay" data-keep width="339" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/20-riyadh-air.png" alt="Riyadh Air" data-keep width="213" height="74" loading="lazy"></div><div class="tile"><img src="../img/clients/21-armal.png" alt="Armal" data-keep width="308" height="94" loading="lazy"></div><div class="tile"><img src="../img/clients/22-riyadh-season.png" alt="Riyadh Season" data-keep width="248" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/23-qiddiya.png" alt="Qiddiya" data-keep width="105" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/24-jabal-omar-destination.png" alt="Jabal Omar Destination" data-keep width="250" height="93" loading="lazy"></div><div class="tile"><img src="../img/clients/25-trolley.png" alt="Trolley" data-keep width="492" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/26-snb.png" alt="SNB" data-keep width="305" height="80" loading="lazy"></div><div class="tile"><img src="../img/clients/27-events-in-jeddah.png" alt="Events in Jeddah" data-keep width="142" height="96" loading="lazy"></div><div class="tile"><img src="../img/clients/28-national-events-center.png" alt="National Events Center" data-keep width="100" height="90" loading="lazy"></div><div class="tile"><img src="../img/clients/29-my-clinic.png" alt="My Clinic" data-keep width="484" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/30-kidana.png" alt="Kidana" data-keep width="360" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/31-the-wonder-district.png" alt="The Wonder District" data-keep width="249" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/32-safa.png" alt="Safa" data-keep width="128" height="87" loading="lazy"></div><div class="tile"><img src="../img/clients/33-gemtech-forum.png" alt="GEMTECH Forum" data-keep width="379" height="100" loading="lazy"></div><div class="tile"><img src="../img/clients/34-tree.png" alt="tree" data-keep width="285" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/18-tawuniya.png" alt="" data-keep width="333" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/19-stc-pay.png" alt="" data-keep width="339" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/20-riyadh-air.png" alt="" data-keep width="213" height="74" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/21-armal.png" alt="" data-keep width="308" height="94" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/22-riyadh-season.png" alt="" data-keep width="248" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/23-qiddiya.png" alt="" data-keep width="105" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/24-jabal-omar-destination.png" alt="" data-keep width="250" height="93" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/25-trolley.png" alt="" data-keep width="492" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/26-snb.png" alt="" data-keep width="305" height="80" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/27-events-in-jeddah.png" alt="" data-keep width="142" height="96" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/28-national-events-center.png" alt="" data-keep width="100" height="90" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/29-my-clinic.png" alt="" data-keep width="484" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/30-kidana.png" alt="" data-keep width="360" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/31-the-wonder-district.png" alt="" data-keep width="249" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/32-safa.png" alt="" data-keep width="128" height="87" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/33-gemtech-forum.png" alt="" data-keep width="379" height="100" loading="lazy"></div><div class="tile" aria-hidden="true"><img src="../img/clients/34-tree.png" alt="" data-keep width="285" height="100" loading="lazy"></div></div></div>
+<section class="sc" id="clients" data-s="clients" data-c="#54E6D4" data-veil="0.74" data-wall="@clients" aria-labelledby="h-clients">
+  <div class="wrap wide">
+    <p class="eb rv">عملاؤنا</p>
+    <h2 class="om rv" id="h-clients"><span>أكثر من 1000 شركة</span><br><span>في الشرق الأوسط تثق بنا</span></h2>
+    <div class="mos">
+      <div class="tl st rv"><b data-count="1000">1000+</b><span>شركة في الشرق الأوسط تثق بـ NONSTOP</span></div>
+      <div class="tl ph b3 rv" style="--i:1"><img src="../img/roshn_dusk.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:2"><img src="../img/clients/01-azdan.png" alt="Azdan" data-keep width="222" height="90" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:3"><img src="../img/clients/02-waseel.png" alt="Waseel" data-keep width="239" height="78" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:4"><img src="../img/clients/03-najran-university.png" alt="Najran University" data-keep width="82" height="63" loading="lazy"></div>
+      <div class="tl ph w rv" style="--i:5"><img src="../img/hall.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:0"><img src="../img/clients/04-unimac.png" alt="Unimac" data-keep width="184" height="80" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:1"><img src="../img/clients/05-riyadh-region-municipality.png" alt="Riyadh Region Municipality" data-keep width="273" height="75" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:2"><img src="../img/clients/06-naizak.png" alt="Naizak" data-keep width="154" height="58" loading="lazy"></div>
+      <div class="tl ph t rv" style="--i:3"><img src="../img/crew.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:4"><img src="../img/clients/07-cityscape-global.png" alt="Cityscape Global" data-keep width="210" height="100" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:5"><img src="../img/clients/08-daman-projects.png" alt="Daman Projects" data-keep width="280" height="41" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:0"><img src="../img/clients/09-aman-holding.png" alt="Aman Holding" data-keep width="151" height="84" loading="lazy"></div>
+      <div class="tl ph b rv" style="--i:1"><img src="../img/concept_booth.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:2"><img src="../img/clients/10-site.png" alt="SITE" data-keep width="98" height="55" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:3"><img src="../img/clients/11-misk-foundation.png" alt="Misk Foundation" data-keep width="151" height="76" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:4"><img src="../img/clients/12-ilmi.png" alt="Ilmi" data-keep width="116" height="84" loading="lazy"></div>
+      <div class="tl ph w rv" style="--i:5"><img src="../img/roshn_arch.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:0"><img src="../img/clients/13-kapsarc.png" alt="KAPSARC" data-keep width="375" height="82" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:1"><img src="../img/clients/14-mawhiba.png" alt="Mawhiba" data-keep width="144" height="62" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:2"><img src="../img/clients/15-makeen.png" alt="Makeen" data-keep width="244" height="100" loading="lazy"></div>
+      <div class="tl ph t rv" style="--i:3"><img src="../img/gala.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:4"><img src="../img/clients/16-medgulf.png" alt="Medgulf" data-keep width="409" height="100" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:5"><img src="../img/clients/17-jabal-omar.png" alt="Jabal Omar" data-keep width="101" height="81" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:0"><img src="../img/clients/18-tawuniya.png" alt="Tawuniya" data-keep width="333" height="100" loading="lazy"></div>
+      <div class="tl ph b rv" style="--i:1"><img src="../img/roshn_cubes.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:2"><img src="../img/clients/19-stc-pay.png" alt="stc pay" data-keep width="339" height="100" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:3"><img src="../img/clients/20-riyadh-air.png" alt="Riyadh Air" data-keep width="213" height="74" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:4"><img src="../img/clients/21-armal.png" alt="Armal" data-keep width="308" height="94" loading="lazy"></div>
+      <div class="tl ph w rv" style="--i:5"><img src="../img/workshop.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:0"><img src="../img/clients/22-riyadh-season.png" alt="Riyadh Season" data-keep width="248" height="100" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:1"><img src="../img/clients/23-qiddiya.png" alt="Qiddiya" data-keep width="105" height="100" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:2"><img src="../img/clients/24-jabal-omar-destination.png" alt="Jabal Omar Destination" data-keep width="250" height="93" loading="lazy"></div>
+      <div class="tl ph t rv" style="--i:3"><img src="../img/control_lime.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:4"><img src="../img/clients/25-trolley.png" alt="Trolley" data-keep width="492" height="100" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:5"><img src="../img/clients/26-snb.png" alt="SNB" data-keep width="305" height="80" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:0"><img src="../img/clients/27-events-in-jeddah.png" alt="Events in Jeddah" data-keep width="142" height="96" loading="lazy"></div>
+      <div class="tl ph b rv" style="--i:1"><img src="../img/concept_pav.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:2"><img src="../img/clients/28-national-events-center.png" alt="National Events Center" data-keep width="100" height="90" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:3"><img src="../img/clients/29-my-clinic.png" alt="My Clinic" data-keep width="484" height="100" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:4"><img src="../img/clients/30-kidana.png" alt="Kidana" data-keep width="360" height="100" loading="lazy"></div>
+      <div class="tl ph w rv" style="--i:5"><img src="../img/hats2.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:0"><img src="../img/clients/31-the-wonder-district.png" alt="The Wonder District" data-keep width="249" height="100" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:1"><img src="../img/clients/32-safa.png" alt="Safa" data-keep width="128" height="87" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:2"><img src="../img/clients/33-gemtech-forum.png" alt="GEMTECH Forum" data-keep width="379" height="100" loading="lazy"></div>
+      <div class="tl ph t rv" style="--i:3"><img src="../img/roshn_truss.jpg" alt="" loading="lazy"></div>
+      <div class="tl lg rv" style="--i:4"><img src="../img/clients/34-tree.png" alt="tree" data-keep width="285" height="100" loading="lazy"></div>
     </div>
-    <button class="pill dk" id="mqAll" type="button" aria-expanded="false" data-more="عرض كل العملاء" data-less="عرض أقل">عرض كل العملاء</button>
-  </div></div>
+  </div>
 </section>
 
 <section class="sc" id="contact" data-s="contact" data-c="#54E6D4" data-veil="0.66" data-wall="@logo" aria-labelledby="h-contact">
@@ -1006,7 +1072,7 @@ html { overflow-x: hidden; overflow-x: clip; }
   else import(new URL(R + 'js/world.js', location.href).href).then(function (m) {
     world = m.createWorld($('#gl'), { rtl: rtl, calm: calm, spot: fine, onLost: photoBackdrop, fixed: /[?&]hq/.test(location.search),
       walls: scenes.map(function (s) { return s.getAttribute('data-wall'); }), logo: R + 'img/logo_h_rev.svg',
-      clients: $$('#mq .tile:not([aria-hidden]) img').map(function (im) { return im.getAttribute('src'); }) });
+      clients: $$('#clients .lg img').map(function (im) { return im.getAttribute('src'); }) });
     window.__world = world; world.set(f); world.snap(f); world.playhead(sOf(f)); world.start();
     if (fine) window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') world.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
     setTimeout(curtain, 350);
