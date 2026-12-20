@@ -1,7 +1,9 @@
 NONSTOP Company Profile 2027 — online page
 ==========================================
 
-Live address:  https://nonstop-profile.netlify.app
+Live address:  https://nonstop-profile.netlify.app        (English)
+               https://nonstop-profile.netlify.app/ar/    (Arabic)
+Each page has a button in its top bar that switches to the other language and keeps the chapter.
 
 This folder is the complete website. It needs no server code and no database.
 
@@ -21,6 +23,9 @@ What is inside
   media/profile-720.mp4              the film for phones and slow connections (chosen automatically)
   NONSTOP-Company-Profile-2027.pdf   the PDF profile (Download PDF button)
   NONSTOP.vcf                        the contact card (Save contact button)
+  ar/index.html                      the Arabic page (right to left)
+  media/profile-ar-1080.mp4, -720    the Arabic film
+  NONSTOP-Company-Profile-2027-AR.pdf  the Arabic PDF profile
   img/, fonts/, manifest.webmanifest pictures, brand fonts, home-screen icon
   netlify.toml                       Netlify settings (no build step; films sent to GitHub Pages)
 
