@@ -195,10 +195,18 @@ footer .tag { color: #54E6D4; font-weight: 600; font-size: 14px; margin: 10px 0 
 .dock a.main { color: #F4F4F4; }
 .theatre .dock { display: none; }
 
+/* Netlify's free plan pins a small "Powered by Netlify" badge to the bottom right of the screen.
+   On that host (class nb), every button stays clear of it. */
+.nb body { padding-bottom: 134px; }
+.nb .dock { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+.nb.theatre .ctl { padding-bottom: 66px; }
+.nb.theatre .pres .bar { bottom: 66px; }
+
 /* ---------- larger screens ---------- */
 @media (min-width: 720px) {
   :root { --pad: 40px; }
   body { padding-bottom: 0; font-size: 17px; }
+  .nb body { padding-bottom: 64px; }
   .dock { display: none; }
   .top nav { display: flex; align-items: center; }
   .top .logo img { width: 150px; }
@@ -237,6 +245,7 @@ footer .tag { color: #54E6D4; font-weight: 600; font-size: 14px; margin: 10px 0 
 </style>
 </head>
 <body>
+<script>if (/\.netlify\.app$/i.test(location.hostname)) document.documentElement.className += ' nb';</script>
 
 <header class="top">
   <div class="wrap">
