@@ -446,18 +446,24 @@ html { overflow-x: hidden; overflow-x: clip; }
 [dir=rtl] .cnt { justify-content: flex-end; }
 .dock a, .dock button { -webkit-user-drag: none; }
 
-/* ---------- opening title card ---------- */
-.start .hcol { max-width: none; text-align: center; margin: 0 auto; }
-.start .eb, .start .acts { justify-content: center; }
-.start .eb:after { content: ''; width: 34px; height: 2px; background: currentColor; border-radius: 2px; }
-.start h1.om { font-size: clamp(46px, 12.5vw, 104px); margin: 12px 0 14px; }
-[lang=ar] .start h1.om { font-size: clamp(42px, 11vw, 92px); }
-.start .acts { margin-top: 26px; }
-.start .cue { margin-top: 0; }
-.start.full { align-items: flex-start; padding-top: 92vw; }
-.lead2 { color: #c4c2d4; margin-top: 12px; max-width: 640px; }
-@media (min-width: 760px) and (min-aspect-ratio: 1/1) { .start.full { padding-top: 0; align-items: center; } .start .hcol { padding-top: 13vh; } .start h1.om { font-size: clamp(60px, 6.6vw, 98px); } [lang=ar] .start h1.om { font-size: clamp(54px, 6vw, 88px); } }
-@media (min-width: 760px) and (max-aspect-ratio: 1/1) { .start.full { padding-top: 70vw; } }
+/* ---------- the loop, rendered ---------- */
+.dock { background: linear-gradient(180deg, rgba(36,30,74,.93), rgba(13,10,30,.95)); border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 26px 54px -18px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -12px 26px -14px rgba(0,0,0,.85); }
+.dock svg { color: var(--acc); transition: color .5s; }
+.dock .tr0 { fill: none; stroke: #04030c; stroke-width: 9.5; opacity: .85; }
+.dock .tr { stroke: #3b3566; stroke-width: 3.4; }
+.dock .tr2 { stroke: var(--acc); stroke-width: 3.8; opacity: 1; }
+.dock .tr3 { fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; opacity: .8; }
+.dock .ph { fill: url(#orb); stroke: none; filter: none; }
+.dock .phs { fill: #fff; opacity: .95; pointer-events: none; }
+.stn i { background: radial-gradient(circle at 34% 26%, #4d4886 0%, #1c1842 46%, #0b081e 100%); border: 1px solid rgba(255,255,255,.24);
+  box-shadow: 0 6px 13px rgba(0,0,0,.7), 0 0 0 2.5px rgba(4,3,12,.75), inset 0 1px 0 rgba(255,255,255,.38), inset 0 -4px 8px rgba(0,0,0,.6); }
+.stn svg { filter: drop-shadow(0 0 3px var(--c)); }
+.stn[aria-current] i { background: radial-gradient(circle at 34% 26%, #fff 0%, var(--c) 36%, #000 190%); border-color: rgba(255,255,255,.75);
+  box-shadow: 0 0 26px 2px var(--c), 0 0 64px -4px var(--c), 0 6px 13px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -5px 9px rgba(0,0,0,.3); }
+.stn[aria-current] svg { filter: none; }
+.hub { background: radial-gradient(circle at 34% 26%, #4d4886 0%, #1c1842 50%, #0b081e 100%); border: 1px solid rgba(255,255,255,.3);
+  box-shadow: 0 4px 9px rgba(0,0,0,.7), 0 0 0 2px rgba(4,3,12,.75), inset 0 1px 0 rgba(255,255,255,.4); }
 
 </style>
 </head>
@@ -492,12 +498,13 @@ html { overflow-x: hidden; overflow-x: clip; }
 </header>
 
 <main>
-<section class="sc full start" id="start" data-s="start" data-c="#54E6D4" data-veil="0.1" data-plate="../img/world/p0.jpg" aria-labelledby="h-start">
+<section class="sc full start side" id="start" data-s="start" data-c="#54E6D4" data-wall="@logo" aria-labelledby="h-start">
   <div class="wrap cols">
     <div class="hcol">
       <p class="eb rv">الملف التعريفي 2027</p>
       <h1 class="om rv" id="h-start" style="--i:1"><span>الدقّة</span><br><span class="c-acc">في الحركة</span></h1>
       <p class="subl rv" style="--i:2">تصميم · بناء · صوت وصورة وإضاءة · فعاليات  ·  الرياض، المملكة العربية السعودية</p>
+      <p class="lead rv" style="--i:3">فريق واحد يدير الحلقة كاملة، فلا يضيع شيء بين المراحل. تحصل على جهة واحدة مسؤولة، وبرنامج زمني أسرع، ونتيجة وفيّة للفكرة الأصلية.</p>
       <div class="acts rv" style="--i:4">
         <a class="cue" href="#about"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v12.200l4.600-4.600L19 13l-7 7-7-7 1.400-1.400 4.600 4.600z"/></svg></i>مرّر لتتجوّل</a>
         <button class="txl" type="button" data-film>الفيلم، 2:19</button>
@@ -506,13 +513,12 @@ html { overflow-x: hidden; overflow-x: clip; }
   </div>
 </section>
 
-<section class="sc" id="about" data-s="about" data-c="#54E6D4" data-veil="0.74" data-plate="../img/world/p0.jpg" aria-labelledby="h-about">
+<section class="sc" id="about" data-s="about" data-c="#54E6D4" data-veil="0.74" data-wall="../img/booth.jpg" aria-labelledby="h-about">
   <div class="wrap twocol">
     <div>
       <p class="eb rv">عن NONSTOP</p>
       <h2 class="om rv" id="h-about"><span>من الفكرة</span><br><span>إلى ليلة الافتتاح</span></h2>
       <p class="lead rv">NONSTOP شركة مقرّها الرياض، متخصّصة في التصميم والبناء وتقنيات الصوت والصورة والإضاءة وإدارة الفعاليات.</p>
-      <p class="lead2 rv">فريق واحد يدير الحلقة كاملة، فلا يضيع شيء بين المراحل. تحصل على جهة واحدة مسؤولة، وبرنامج زمني أسرع، ونتيجة وفيّة للفكرة الأصلية.</p>
       <div class="vision rv"><b>رؤيتنا</b><p>نطمح إلى الريادة في تصميم وإنتاج أجنحة المعارض والمساحات البصرية، عبر حلول ذكية وتنفيذ سريع وتفاصيل مصنوعة ببساطة تترك أثراً يدوم.</p></div>
       <div class="pt rv"><span>01</span><p>نحوّل الخيال إلى واقع، ونترجم الرؤى إلى إنجازات ملموسة على أرض الواقع. بخبرتنا الواسعة وإمكاناتنا المتقدمة، نقدّم حلولاً مبتكرة تتجاوز التوقعات وتواكب المتغيرات المستمرة.</p></div>
       <div class="pt rv"><span>02</span><p>كل خطوة نخطوها تستند إلى دراسة دقيقة ورؤية استراتيجية شاملة، تمنحك الأدوات لتصميم وتطوير أي مشروع بأعلى مستويات الاحترافية والجودة.</p></div>
@@ -535,7 +541,8 @@ html { overflow-x: hidden; overflow-x: clip; }
   </div>
 </section>
 
-<section class="sc full disc side" id="design" data-s="design" data-c="#3D7BFF" data-plate="../img/world/p1.jpg" style="--c:#3D7BFF" aria-labelledby="h-design">
+<section class="sc full disc side" id="design" data-s="design" data-c="#3D7BFF" style="--c:#3D7BFF" aria-labelledby="h-design">
+  <span class="giant" aria-hidden="true">التصميم</span>
   <div class="wrap"><div class="dcol">
     <p class="cnt rv" aria-hidden="true"><b>01</b><small>/ 04</small></p>
     <img class="lock rv" src="../img/logo_h_design.svg" alt="NONSTOP Design" data-keep style="--i:1">
@@ -544,10 +551,12 @@ html { overflow-x: hidden; overflow-x: clip; }
     <ul class="caps rv" style="--i:4"><li>الفكرة والتوجيه الإبداعي</li><li>تصميم المعارض والمسارح والديكورات</li><li>تخطيط المداخل والمقاعد والمساحات</li><li>التصوّر ثلاثي الأبعاد والمخططات الفنية</li></ul>
     <a class="nx rv" href="#build" style="--i:5">التالي<b>البناء</b></a>
   </div>
+  <figure class="shot rv"><img src="../img/studio.jpg" alt="استوديو تصميم فيه مجسّم معماري وتصوّر شبكي على الشاشة" width="800" height="600" loading="lazy"><figcaption>الاستوديو</figcaption></figure>
   </div>
 </section>
 
-<section class="sc full disc side" id="build" data-s="build" data-c="#FFB020" data-plate="../img/world/p2.jpg" style="--c:#FFB020" aria-labelledby="h-build">
+<section class="sc full disc side" id="build" data-s="build" data-c="#FFB020" data-wall="../img/workshop.jpg" style="--c:#FFB020" aria-labelledby="h-build">
+  <span class="giant" aria-hidden="true">البناء</span>
   <div class="wrap"><div class="dcol">
     <p class="cnt rv" aria-hidden="true"><b>02</b><small>/ 04</small></p>
     <img class="lock rv" src="../img/logo_h_build.svg" alt="NONSTOP Build" data-keep style="--i:1">
@@ -556,10 +565,12 @@ html { overflow-x: hidden; overflow-x: clip; }
     <ul class="caps rv" style="--i:4"><li>إنتاج الأجنحة والمساحات البصرية</li><li>تصنيع بالنجارة والمعادن والأكريليك</li><li>الطباعة والتغليف</li><li>التجهيز والتركيب والتفكيك في الموقع</li></ul>
     <a class="nx rv" href="#avl" style="--i:5">التالي<b>AVL</b></a>
   </div>
+  <figure class="shot rv"><img src="../img/workshop.jpg" alt="ورشة تصنيع فيها آلة قص رقمية وألواح مرصوصة" width="800" height="600" loading="lazy"><figcaption>الورشة</figcaption></figure>
   </div>
 </section>
 
-<section class="sc full disc side" id="avl" data-s="avl" data-c="#C6F31E" data-plate="../img/world/p3.jpg" style="--c:#C6F31E" aria-labelledby="h-avl">
+<section class="sc full disc side" id="avl" data-s="avl" data-c="#C6F31E" style="--c:#C6F31E" aria-labelledby="h-avl">
+  <span class="giant" aria-hidden="true">AVL</span>
   <div class="wrap"><div class="dcol">
     <p class="cnt rv" aria-hidden="true"><b>03</b><small>/ 04</small></p>
     <img class="lock rv" src="../img/logo_h_avl.svg" alt="NONSTOP AVL" data-keep style="--i:1">
@@ -568,10 +579,12 @@ html { overflow-x: hidden; overflow-x: clip; }
     <ul class="caps rv" style="--i:4"><li>الإضاءة والمؤثرات البصرية</li><li>جدران LED والشاشات وأنظمة العرض</li><li>المعدات السمعية والبصرية وأنظمة الصوت</li><li>التحكم بالعروض والطاقم الفني</li></ul>
     <a class="nx rv" href="#events" style="--i:5">التالي<b>الفعاليات</b></a>
   </div>
+  <figure class="shot rv"><img src="../img/control_lime.jpg" alt="طاولات تحكم بالإضاءة والصوت أمام مسرح بأضواء ليمونية وفيروزية" width="800" height="600" loading="lazy"><figcaption>غرفة التحكم</figcaption></figure>
   </div>
 </section>
 
-<section class="sc full disc side" id="events" data-s="events" data-c="#00B37A" data-plate="../img/world/p4.jpg" style="--c:#00B37A" aria-labelledby="h-events">
+<section class="sc full disc side" id="events" data-s="events" data-c="#00B37A" data-wall="../img/gala.jpg" style="--c:#00B37A" aria-labelledby="h-events">
+  <span class="giant" aria-hidden="true">الفعاليات</span>
   <div class="wrap"><div class="dcol">
     <p class="cnt rv" aria-hidden="true"><b>04</b><small>/ 04</small></p>
     <img class="lock rv" src="../img/logo_h_events.svg" alt="NONSTOP Events" data-keep style="--i:1">
@@ -580,10 +593,11 @@ html { overflow-x: hidden; overflow-x: clip; }
     <ul class="caps rv" style="--i:4"><li>تنفيذ متكامل للفعاليات</li><li>تنظيم الفعاليات ميدانياً</li><li>المؤتمرات وحفلات الإطلاق والمعارض</li><li>التصوير وتوثيق الفعاليات</li></ul>
     <a class="nx rv" href="#services" style="--i:5">التالي<b>الخدمات</b></a>
   </div>
+  <figure class="shot rv"><img src="../img/gala.jpg" alt="قاعة عشاء بطاولات مجهّزة وأشرطة ضوئية وشاشة بانورامية" width="800" height="600" loading="lazy"><figcaption>ليلة الافتتاح</figcaption></figure>
   </div>
 </section>
 
-<section class="sc" id="services" data-s="services" data-c="#54E6D4" data-veil="0.5" data-plate="../img/world/p4.jpg" aria-labelledby="h-services">
+<section class="sc" id="services" data-s="services" data-c="#54E6D4" data-veil="0.5" data-wall="../img/hall.jpg" aria-labelledby="h-services">
   <div class="wrap"><div class="panel rv">
     <p class="eb">خدماتنا</p>
     <h2 class="om" id="h-services">سبع خدمات أساسية</h2>
@@ -600,7 +614,7 @@ html { overflow-x: hidden; overflow-x: clip; }
   </div></div>
 </section>
 
-<section class="sc" id="why" data-s="why" data-c="#54E6D4" data-veil="0.76" data-plate="../img/world/p3.jpg" aria-labelledby="h-why">
+<section class="sc" id="why" data-s="why" data-c="#54E6D4" data-veil="0.76" data-wall="../img/crew.jpg" aria-labelledby="h-why">
   <div class="wrap">
     <p class="eb rv">لماذا NONSTOP</p>
     <h2 class="om rv" id="h-why">لماذا يختارنا العملاء</h2>
@@ -616,7 +630,7 @@ html { overflow-x: hidden; overflow-x: clip; }
   </div>
 </section>
 
-<section class="sc" id="process" data-s="process" data-c="#54E6D4" data-veil="0.72" data-plate="../img/world/p2.jpg" aria-labelledby="h-process">
+<section class="sc" id="process" data-s="process" data-c="#54E6D4" data-veil="0.72" data-wall="../img/studio.jpg" aria-labelledby="h-process">
   <div class="wrap">
     <p class="eb rv">طريقة عملنا</p>
     <h2 class="om rv" id="h-process">كيف نعمل</h2>
@@ -630,7 +644,7 @@ html { overflow-x: hidden; overflow-x: clip; }
   </div>
 </section>
 
-<section class="sc" id="case" data-s="case" data-c="#54E6D4" data-veil="0.78" data-plate="../img/roshn_dusk.jpg" aria-labelledby="h-case">
+<section class="sc" id="case" data-s="case" data-c="#54E6D4" data-veil="0.78" data-wall="../img/roshn_dusk.jpg" aria-labelledby="h-case">
   <div class="wrap twocol even">
     <div class="hero-pic rv"><img src="../img/roshn.jpg" alt="فعالية خارجية لمجموعة روشن عند الغروب: شاشة LED كبيرة مضيئة في ساحة مفتوحة بين الفلل" width="1000" height="750" loading="lazy"></div>
     <div>
@@ -653,7 +667,7 @@ html { overflow-x: hidden; overflow-x: clip; }
   </div></div>
 </section>
 
-<section class="sc" id="exhibitions" data-s="exhibitions" data-c="#54E6D4" data-veil="0.76" data-plate="../img/hall.jpg" aria-labelledby="h-exhibitions">
+<section class="sc" id="exhibitions" data-s="exhibitions" data-c="#54E6D4" data-veil="0.76" data-wall="../img/concept_booth.jpg" aria-labelledby="h-exhibitions">
   <div class="wrap twocol">
     <div>
       <p class="eb rv">المعارض</p>
@@ -671,7 +685,7 @@ html { overflow-x: hidden; overflow-x: clip; }
   </div>
 </section>
 
-<section class="sc" id="crew" data-s="crew" data-c="#54E6D4" data-veil="0.76" data-plate="../img/crew.jpg" aria-labelledby="h-crew">
+<section class="sc" id="crew" data-s="crew" data-c="#54E6D4" data-veil="0.76" data-wall="../img/hats2.jpg" aria-labelledby="h-crew">
   <div class="wrap twocol">
     <div>
       <p class="eb rv">في الموقع</p>
@@ -688,7 +702,7 @@ html { overflow-x: hidden; overflow-x: clip; }
   </div>
 </section>
 
-<section class="sc" id="clients" data-s="clients" data-c="#54E6D4" data-veil="0.5" data-plate="../img/world/p4.jpg" aria-labelledby="h-clients">
+<section class="sc" id="clients" data-s="clients" data-c="#54E6D4" data-veil="0.5" data-wall="@clients" aria-labelledby="h-clients">
   <div class="wrap"><div class="panel rv">
     <p class="eb">عملاؤنا</p>
     <h2 class="om" id="h-clients"><span>أكثر من 1000 شركة</span><br><span>في الشرق الأوسط تثق بنا</span></h2>
@@ -700,7 +714,7 @@ html { overflow-x: hidden; overflow-x: clip; }
   </div></div>
 </section>
 
-<section class="sc" id="contact" data-s="contact" data-c="#54E6D4" data-veil="0.66" data-plate="../img/world/p0.jpg" aria-labelledby="h-contact">
+<section class="sc" id="contact" data-s="contact" data-c="#54E6D4" data-veil="0.66" data-wall="@logo" aria-labelledby="h-contact">
   <div class="wrap">
     <p class="eb rv">تواصل معنا</p>
     <h2 class="om rv" id="h-contact"><span>مشروعك القادم</span><br><span class="c-acc">يبدأ من هنا</span></h2>
@@ -732,7 +746,7 @@ html { overflow-x: hidden; overflow-x: clip; }
 </footer>
 
 <nav class="dock" id="dock" aria-label="التخصّصات">
-  <svg viewBox="0 0 320 132" aria-hidden="true"><path class="tr" id="trk"/><path class="tr2" id="trk2"/><circle class="ph" id="ph" r="7" cx="160" cy="62"/></svg>
+  <svg viewBox="0 0 320 132" aria-hidden="true"><defs><filter id="lg" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="orb" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="currentColor"/></radialGradient></defs><path class="tr0" id="trk0"/><path class="tr" id="trk"/><path class="tr2" id="trk2" filter="url(#lg)"/><path class="tr3" id="trk3"/><g filter="url(#lg)"><circle class="ph" id="ph" r="7.5" cx="160" cy="62"/></g><circle class="phs" id="phs" r="2.1" cx="158" cy="59.6"/></svg>
   <a class="stn" href="#design" data-s="design" style="--c:#3D7BFF"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V6l13 13z"/><path d="M8.500 15.500v-3l3 3z"/></svg></i><span>التصميم</span></a>
   <a class="stn" href="#build" data-s="build" style="--c:#FFB020"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/><path d="M3 16l4.500-8 4.500 8 4.500-8 4.500 8"/></svg></i><span>البناء</span></a>
   <a class="stn" href="#avl" data-s="avl" style="--c:#C6F31E"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 3h5v4.500a2.500 2.500 0 01-5 0z"/><path d="M12 10.500v10M10.600 10.200L5 20.500M13.400 10.200L19 20.500"/></svg></i><span>AVL</span></a>
@@ -846,16 +860,16 @@ html { overflow-x: hidden; overflow-x: clip; }
   }
 
   // ----- the loop control
-  var svg = $('svg', dock), ph = $('#ph'), tr2 = $('#trk2'), lastS = 0, PTS = [], i;
+  var svg = $('svg', dock), ph = $('#ph'), phs = $('#phs'), tr2 = $('#trk2'), tr3 = $('#trk3'), lastS = 0, PTS = [], i;
   function pt(s) { var t = Math.PI / 2 - s * 2 * Math.PI, d = 1 + Math.sin(t) * Math.sin(t); return [160 + (rtl ? 1 : -1) * 112 * Math.cos(t) / d, 62 - 112 * Math.sin(t) * Math.cos(t) / d]; }
   for (i = 0; i <= 240; i++) PTS.push(pt(i / 240));
-  $('#trk').setAttribute('d', 'M' + PTS.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'Z');
+  $('#trk').setAttribute('d', 'M' + PTS.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'Z'); $('#trk0').setAttribute('d', $('#trk').getAttribute('d'));
   stns.forEach(function (a, k) { var p = pt(.125 + k * .25); a.style.setProperty('--x', (p[0] / 3.2).toFixed(2) + '%'); a.style.setProperty('--y', (p[1] / 1.32).toFixed(2) + '%'); a.classList.add(p[1] < 62 ? 'top' : 'bot'); });
   function setHead(s) {
     lastS = s; var p = pt(s), n = Math.round(s * 240), d = 'M160 62', k;
-    ph.setAttribute('cx', p[0].toFixed(1)); ph.setAttribute('cy', p[1].toFixed(1));
+    ph.setAttribute('cx', p[0].toFixed(1)); ph.setAttribute('cy', p[1].toFixed(1)); phs.setAttribute('cx', (p[0] - 2.2).toFixed(1)); phs.setAttribute('cy', (p[1] - 2.6).toFixed(1));
     for (k = 1; k <= n; k++) d += 'L' + PTS[k][0].toFixed(1) + ' ' + PTS[k][1].toFixed(1);
-    tr2.setAttribute('d', d); dock.classList.toggle('home', s < .02 || s > .98); if (world) world.playhead(s);
+    tr2.setAttribute('d', d); tr3.setAttribute('d', d); dock.classList.toggle('home', s < .02 || s > .98); if (world) world.playhead(s);
   }
   function nearest(ev) {
     var r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * 320, y = (ev.clientY - r.top) / r.height * 132, best = 1e9, ds = [], k, d;
@@ -990,10 +1004,9 @@ html { overflow-x: hidden; overflow-x: clip; }
   setTimeout(function () { settled = true; }, 1200);
   if (no3d) photoBackdrop();
   else import(new URL(R + 'js/world.js', location.href).href).then(function (m) {
-    world = m.createWorld($('#gl'), { rtl: rtl, calm: calm, onLost: photoBackdrop,
-      plates: scenes.map(function (s) { return s.getAttribute('data-plate'); }),
-      sides: scenes.map(function (s) { return s.classList.contains('side') ? 1 : 0; }),
-      accents: scenes.map(function (s) { return s.getAttribute('data-c'); }) });
+    world = m.createWorld($('#gl'), { rtl: rtl, calm: calm, spot: fine, onLost: photoBackdrop, fixed: /[?&]hq/.test(location.search),
+      walls: scenes.map(function (s) { return s.getAttribute('data-wall'); }), logo: R + 'img/logo_h_rev.svg',
+      clients: $$('#mq .tile:not([aria-hidden]) img').map(function (im) { return im.getAttribute('src'); }) });
     window.__world = world; world.set(f); world.snap(f); world.playhead(sOf(f)); world.start();
     if (fine) window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') world.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
     setTimeout(curtain, 350);
